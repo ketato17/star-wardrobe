@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>StarWardrobe – Outfit Match Maker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="background-stars"></div>
+    <header class="app-header">
+      <div class="logo">
+        <span class="logo-star">✩</span>
+        <span>StarWardrobe</span>
+      </div>
+      <nav class="nav">
+        <button class="nav-link active" data-section="wardrobe">Wardrobe</button>
+        <button class="nav-link" data-section="outfits">Occasion Match</button>
+        <button class="nav-link" data-section="shops">Cute Shops</button>
+        <button class="nav-link" data-section="account">Account</button>
+      </nav>
+    </header>
+
+    <main class="app-main">
+      <!-- Auth banner -->
+      <section class="auth-banner" id="auth-banner">
+        <div class="auth-text">
+          <h1>Create magical outfits from your own closet ✨</h1>
+          <p>
+            Log in or register to save your pieces and let StarWardrobe match tops, pants,
+            jackets and accessories for every occasion.
+          </p>
+        </div>
+        <div class="auth-actions">
+          <button id="open-auth-modal" class="btn primary">Log in / Register</button>
+          <p class="auth-status-text" id="auth-status-text">Not logged in</p>
+        </div>
+      </section>
+
+      <!-- Wardrobe section -->
+      <section class="page-section" id="section-wardrobe">
+        <div class="section-header">
+          <h2>Your cute wardrobe</h2>
+          <p>Add your tops, pants, jackets and accessories.</p>
+        </div>
+
+        <div class="card upload-card">
+          <h3>Add a clothing item</h3>
+          <form id="upload-form">
+            <div class="form-row">
+              <label>
+                Name
+                <input type="text" id="item-name" placeholder="Lilac crop top" required />
+              </label>
+              <label>
+                Category
+                <select id="item-category" required>
+                  <option value="top">Top</option>
+                  <option value="pants">Pants / Skirt</option>
+                  <option value="jacket">Jacket</option>
+                  <option value="dress">Dress</option>
+                  <option value="shoes">Shoes</option>
+                  <option value="accessory">Accessory</option>
+                </select>
+              </label>
+            </div>
+            <div class="form-row">
+              <label>
+                Color / vibe
+                <input type="text" id="item-color" placeholder="Soft pink, pastel, cozy" />
+              </label>
+              <label>
+                Photo
+                <input type="file" id="item-photo" accept="image/*" />
+              </label>
+            </div>
+            <label>
+              Notes
+              <input
+                type="text"
+                id="item-notes"
+                placeholder="Goes well with my white jeans"
+              />
+            </label>
+            <button type="submit" class="btn secondary full-width">
+              ✩ Add to wardrobe
+            </button>
+            <p class="helper-text">
+              Photos stay safely in your browser – no upload to the server, just for you.
+            </p>
+          </form>
+        </div>
+
+        <div class="section-subheader">
+          <h3>Your uploaded clothes</h3>
+          <p id="wardrobe-empty-text">No pieces yet. Add something cute above!</p>
+        </div>
+        <div id="wardrobe-grid" class="grid"></div>
+      </section>
+
+      <!-- Outfits section -->
+      <section class="page-section hidden" id="section-outfits">
+        <div class="section-header">
+          <h2>Match my outfit</h2>
+          <p>Pick an occasion and we’ll build a look from your wardrobe.</p>
+        </div>
+
+        <div class="card">
+          <form id="occasion-form">
+            <label>
+              Occasion
+              <select id="occasion-select" required>
+                <option value="casual">Casual day out</option>
+                <option value="work">Work / school</option>
+                <option value="party">Party / night out</option>
+                <option value="date">Cute date</option>
+                <option value="formal">Formal event</option>
+                <option value="chill">Chill at home</option>
+              </select>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="include-jacket" checked />
+              Include jacket if possible
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="include-accessories" checked />
+              Include accessories if possible
+            </label>
+            <button type="submit" class="btn primary full-width">
+              ✨ Generate cute outfit
+            </button>
+          </form>
+        </div>
+
+        <div id="outfit-result" class="outfit-result hidden card"></div>
+      </section>
+
+      <!-- Shops section -->
+      <section class="page-section hidden" id="section-shops">
+        <div class="section-header">
+          <h2>Shop the vibe</h2>
+          <p>Links to online shops for when your closet needs a new bestie.</p>
+        </div>
+        <div class="grid shop-grid">
+          <a class="shop-card zara" href="https://www.zara.com" target="_blank" rel="noreferrer">
+            <div class="shop-badge">Classic ✩ Chic</div>
+            <h3>ZARA</h3>
+            <p>Crisp basics, trending silhouettes and polished jackets.</p>
+          </a>
+          <a class="shop-card h-and-m" href="https://www2.hm.com" target="_blank" rel="noreferrer">
+            <div class="shop-badge">Everyday ✩ Cute</div>
+            <h3>H&amp;M</h3>
+            <p>Affordable essentials and soft knits to match your staples.</p>
+          </a>
+          <a class="shop-card shein" href="https://www.shein.com" target="_blank" rel="noreferrer">
+            <div class="shop-badge">Trendy ✩ Playful</div>
+            <h3>SHEIN</h3>
+            <p>Statement pieces, color pops and fun accessories.</p>
+          </a>
+          <a class="shop-card asos" href="https://www.asos.com" target="_blank" rel="noreferrer">
+            <div class="shop-badge">All ✩ In ✩ One</div>
+            <h3>ASOS</h3>
+            <p>From everyday denim to party dresses, all in one place.</p>
+          </a>
+          <a class="shop-card uniqlo" href="https://www.uniqlo.com" target="_blank" rel="noreferrer">
+            <div class="shop-badge">Soft ✩ Minimal</div>
+            <h3>UNIQLO</h3>
+            <p>Clean basics, cozy layers and perfect t-shirts.</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- Account section -->
+      <section class="page-section hidden" id="section-account">
+        <div class="section-header">
+          <h2>Your account</h2>
+          <p>Log in or register to keep your wardrobe tied to your account.</p>
+        </div>
+        <div class="card">
+          <div id="account-logged-out">
+            <p>You’re currently logged out.</p>
+            <button id="open-auth-modal-2" class="btn primary">
+              Log in / Register
+            </button>
+          </div>
+          <div id="account-logged-in" class="hidden">
+            <p id="account-username"></p>
+            <button id="logout-btn" class="btn secondary">
+              Log out
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Auth modal -->
+    <div class="modal hidden" id="auth-modal">
+      <div class="modal-backdrop" id="auth-modal-backdrop"></div>
+      <div class="modal-content">
+        <button class="modal-close" id="auth-modal-close">✕</button>
+        <div class="modal-tabs">
+          <button class="modal-tab active" data-auth-mode="login">Log in</button>
+          <button class="modal-tab" data-auth-mode="register">Register</button>
+        </div>
+        <form id="auth-form">
+          <label>
+            Username
+            <input type="text" id="auth-username" autocomplete="username" required />
+          </label>
+          <label>
+            Email
+            <input type="email" id="auth-email" autocomplete="email" required />
+          </label>
+          <label>
+            Password
+            <input type="password" id="auth-password" autocomplete="current-password" required />
+          </label>
+          <button type="submit" class="btn primary full-width" id="auth-submit-btn">
+            Log in
+          </button>
+          <p class="helper-text" id="auth-helper-text">
+            New here? Switch to "Register" to create a cute account.
+          </p>
+          <p class="error-text" id="auth-error"></p>
+        </form>
+      </div>
+    </div>
+
+    <footer class="app-footer">
+      <p>Made with ✩ pastel dreams ✩</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
